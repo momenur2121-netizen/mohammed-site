@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohammed Dashboard</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#f4f6f8; }
+    .app { display:flex; min-height:100vh; }/* Sidebar */
+.sidebar {
+  width:260px;
+  background:#1f2937;
+  color:white;
+  padding:20px;
+}
+.logo { font-size:22px; font-weight:bold; margin-bottom:25px; }
+.user { font-size:14px; margin-bottom:20px; opacity:0.8; }
+.menu a {
+  display:block;
+  color:#cbd5e1;
+  text-decoration:none;
+  padding:12px;
+  border-radius:8px;
+  margin-bottom:6px;
+}
+.menu a:hover { background:#374151; color:white; }
+
+/* Main */
+.main { flex:1; padding:20px; }
+.topbar {
+  background:white;
+  padding:15px 20px;
+  border-radius:12px;
+  display:flex;
+  justify-content:space-between;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+  margin-bottom:20px;
+}
+
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px; }
+.card {
+  background:white;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+.card h3 { margin:0; font-size:14px; color:#6b7280; }
+.card p { font-size:22px; margin-top:5px; font-weight:bold; }
+
+.table-box {
+  background:white;
+  margin-top:20px;
+  border-radius:14px;
+  padding:20px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+table { width:100%; border-collapse:collapse; }
+th,td { padding:12px; border-bottom:1px solid #eee; text-align:left; }
+th { background:#f9fafb; }
+
+.btn {
+  background:#2563eb;
+  color:white;
+  border:none;
+  padding:10px 14px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* Login */
+.login {
+  display:none;
+  height:100vh;
+  align-items:center;
+  justify-content:center;
+  background:#111827;
+}
+.login-box {
+  background:white;
+  padding:30px;
+  border-radius:14px;
+  width:280px;
+}
+input {
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border-radius:8px;
+  border:1px solid #ddd;
+}
+
+@media(max-width:768px){ .sidebar{display:none;} }
+
+  </style>
+</head>
+<body><!-- LOGIN --><div class="login" id="loginPage">
+  <div class="login-box">
+    <h3>Logga in</h3>
+    <input id="user" placeholder="Användare">
+    <input id="pass" type="password" placeholder="Lösenord">
+    <button class="btn" onclick="login()" style="margin-top:10px;width:100%">Login</button>
+    <p style="font-size:12px;margin-top:10px">Demo: admin / 1234</p>
+  </div>
+</div><!-- APP --><div class="app" id="app">
+  <div class="sidebar">
+    <div class="logo">Momona</div>
+    <div class="user">Inloggad: Mohammed</div>
+    <div class="menu">
+      <a href="#">Dashboard</a>
+      <a href="#">Archives</a>
+      <a href="#">Deposits</a>
+      <a href="#">Report</a>
+    </div>
+  </div>  <div class="main">
+    <div class="topbar">
+      <div>Dashboard</div>
+      <button class="btn" onclick="logout()">Logga ut</button>
+    </div><div class="cards">
+  <div class="card"><h3>Totala insättningar</h3><p>12</p></div>
+  <div class="card"><h3>Väntar</h3><p>3</p></div>
+  <div class="card"><h3>Klara</h3><p>9</p></div>
+</div>
+
+<div class="table-box">
+  <h3>Deposits</h3>
+  <table>
+    <tr><th>Datum</th><th>Telefon</th><th>Status</th></tr>
+    <tr><td>2026-02-15</td><td>0739562007</td><td>Klar</td></tr>
+    <tr><td>2026-02-14</td><td>+46 72 294 22</td><td>Väntar</td></tr>
+    <tr><td>2026-02-13</td><td>+46 73 922 58</td><td>Klar</td></tr>
+  </table>
+</div>
+
+  </div>
+</div><script>
+  const loginPage = document.getElementById('loginPage');
+  const app = document.getElementById('app');
+
+  function login(){
+    const u = document.getElementById('user').value;
+    const p = document.getElementById('pass').value;
+    if(u==='admin' && p==='1234'){
+      loginPage.style.display='none';
+      app.style.display='flex';
+    } else { alert('Fel login'); }
+  }
+
+  function logout(){
+    app.style.display='none';
+    loginPage.style.display='flex';
+  }
+
+  // start with login
+  app.style.display='none';
+  loginPage.style.display='flex';
+</script></body>
+</html>
